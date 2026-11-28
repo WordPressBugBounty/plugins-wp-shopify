@@ -3,7 +3,7 @@
  * Plugin Name: External Store for Shopify
  * Plugin URI:  https://profiles.wordpress.org/fahadmahmood/#content-plugins
  * Description: Display Shopify products on your WordPress website with shortcodes. Secure, cached and fast.
- * Version:     1.7.0
+ * Version:     1.7.1
  * Requires at least: 5.8
  * Requires PHP: 7.4
  * Author:      Fahad Mahmood
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'WPSY_VERSION' ) ) {
-	define( 'WPSY_VERSION', '1.7.0' );
+	define( 'WPSY_VERSION', '1.7.1' );
 }
 if ( ! defined( 'WPSY_PLUGIN_FILE' ) ) {
 	define( 'WPSY_PLUGIN_FILE', __FILE__ );

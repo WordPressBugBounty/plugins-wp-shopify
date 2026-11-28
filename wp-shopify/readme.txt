@@ -1,18 +1,18 @@
 === External Store for Shopify ===
 Contributors: fahadmahmood, invoicepress
-Tags: shopify, products, embed, catalog, ecommerce
+Tags: shopify, ecommerce, products, shortcode, store
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Display products from your Shopify store on your WordPress website using shortcodes. Fast, cached and secure.
+Show products and collections from your Shopify store on your WordPress site with simple shortcodes. Fast, cached and secure.
 
 == Description ==
 
-Display Shopify products on your WordPress website with simple shortcodes.
+Display products and collections from your Shopify store on your WordPress website with simple shortcodes. Responses from the Shopify Storefront API are cached, so your pages stay fast.
 
 **Free features**
 
@@ -42,43 +42,39 @@ If the `pro` folder exists, the premium features switch on automatically. If it 
 
 Sort values: title, price, newest, best-selling (collections also support manual and default).
 
-How it works?
+**How it works**
 
-A) Set up all the apis as directed by the App
-B) Set up two new pages on your WordPress website
+1. Set up the Storefront API access in Shopify as described under Installation.
+2. Create two new pages on your WordPress website:
 
-Page #1 Set the permalink to shopify (or products, shop, catalogue etc.) and add code [wp-shopify type="products" limit="100" url-type="default"]
+* Page 1: set the permalink to shopify (or products, shop, catalogue etc.) and add the code [wp-shopify type="products" limit="100" url-type="default"]
 
-Page #2 Set the permalink to product (note there is no "s" at the end of the product in the url, the slug/permalink should be with exactly "product") and insert code [wp-shopify-product] (this is where product redirect link to shopify store will work on your WordPress website)
+* Page 2: set the permalink to exactly "product" (no "s" at the end) and insert the code [wp-shopify-product]. This is the page where single products are shown on your website.
 
-C) Modify the layout of your WordPress website pages with the CSS
+3. Adjust the layout of the pages with CSS if you like.
 
 == Installation ==
 
-Note: This is a two-part install; you have to do some configuration on your Shopify store admin, then you must install code on your WordPress site. 
+This is a two-part setup: first configure your Shopify store, then install the plugin on your WordPress site.
 
-In your Shopify admin, do the following: 
+In your Shopify admin:
 
-1. Login to the Shopify 2 Admin Panel.
-1. Go to Apps, then click the "Manage private apps" link at the bottom of the page. 
-1. Click the "Generate API credentials" button.  
-1. Set the Private app name to "Product Display" and be sure you have Read access to Products, variants and collections.  
-1. Click the save button, and note your Private app API key and Password.
+1. Log in to your Shopify admin.
+1. Go to Apps and sales channels > Develop apps and create an app (for example "Product Display").
+1. Configure the Storefront API integration and give it read access to products, variants and collections.
+1. Install the app and note the Storefront API access token, API key and API secret key.
 
-Install the WordPress part of this mod as usual (using the Install button 
-on the mod page on WordPress.org).  The follow these steps: 
+Install the plugin as usual (Plugins > Add New in your WordPress admin, or upload the zip), then follow these steps:
 
 1. In your WordPress admin, do the following: 
-- In Plugins->Installed Plugins, click the "Activate" link under WP Shopify.
-- In Settings->WP Shopify, set your Shopify URL, API Key and password.  
+- In Plugins->Installed Plugins, click the "Activate" link under External Store for Shopify.
+- In Settings > External Store for Shopify, enter your Shopify URL and API credentials.
 
-To show a specific product on your blog, use the shortcode 
-[wp-shopify-product] with parameter "id" as a self closing tag.  
-So showing product 617935406 would be done as follows: 
+To show a specific product, use the shortcode [wp-shopify-product] with the parameter "id" as a self-closing tag. For example, to show product 617935406:
 
 [wp-shopify-product id="617935406"]
 
-The id is shown in the URL when you edit a product in your admin.
+The id is shown in the URL when you edit the product in your Shopify admin.
 
 == Frequently Asked Questions ==
 
@@ -134,6 +130,10 @@ Configure this plugin with Shopify Store by following the steps below:
 
 
 == Changelog ==
+= 1.7.1 =
+* Improvement: Reworded the readme description, installation and setup instructions.
+* Improvement: Updated the readme tags to shopify, ecommerce, products, shortcode and store.
+* Improvement: Shorter, clearer short description (under 150 characters).
 = 1.7.0 =
 * Security: Storefront API requests are now built from validated values only (numeric ids, whitelisted sort keys), which removes the GraphQL injection risk from the product id in the URL.
 * Security: All shortcode output is escaped, settings are sanitized and validated, secret fields are no longer printed into the settings page and AJAX actions require the manage_options capability.
@@ -226,6 +226,8 @@ Configure this plugin with Shopify Store by following the steps below:
 First version
 
 == Upgrade Notice ==
+= 1.7.1 =
+Clearer plugin description, tags and setup instructions. No functional changes, safe to update.
 = 1.7.0 =
 Security hardening, caching, new shortcode attributes and a Tools tab. Because Shopify credentials are no longer printed on the settings page, leave the secret fields blank to keep the saved values.
 = 1.6.0 =
