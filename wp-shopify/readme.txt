@@ -2,13 +2,13 @@
 Contributors: fahadmahmood, invoicepress
 Tags: shopify, ecommerce, products, shortcode, store
 Requires at least: 5.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.1
+Stable tag: 1.7.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Show products and collections from your Shopify store on your WordPress site with simple shortcodes. Fast, cached and secure.
+Display your Shopify products and collections on WordPress with simple shortcodes, cached responses and a search filter.
 
 == Description ==
 
@@ -130,6 +130,9 @@ Configure this plugin with Shopify Store by following the steps below:
 
 
 == Changelog ==
+= 1.7.2 =
+* Improvement: Reworded the short description and the plugin description to name the main features (shortcodes, cached responses, search filter).
+* Compatibility: Tested up to WordPress 7.2.
 = 1.7.1 =
 * Improvement: Reworded the readme description, installation and setup instructions.
 * Improvement: Updated the readme tags to shopify, ecommerce, products, shortcode and store.
@@ -226,6 +229,8 @@ Configure this plugin with Shopify Store by following the steps below:
 First version
 
 == Upgrade Notice ==
+= 1.7.2 =
+Clearer short description and plugin details, and the Tested up to version is now WordPress 7.2. No functional changes, safe to update.
 = 1.7.1 =
 Clearer plugin description, tags and setup instructions. No functional changes, safe to update.
 = 1.7.0 =
